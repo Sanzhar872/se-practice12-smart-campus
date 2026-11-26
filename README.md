@@ -5,6 +5,9 @@ The same small feature built two ways and compared with evidence:
 - a code-based app (HTML, CSS and JavaScript, no dependencies)
 - a low-code app (Appsmith Community Edition, self-hosted)
 
+**Live demo (code-based):** https://sanzhar872.github.io/se-practice12-smart-campus/code-based/. To run T1–T8 in the browser, open it with `?contract=1`.
+The low-code (Appsmith) version runs only locally. See [Run the low-code version](#run-the-low-code-version).
+
 **Final report:** [`Practice12_Final_Report.docx`](Practice12_Final_Report.docx). It covers:
 
 - the requirements sheet
