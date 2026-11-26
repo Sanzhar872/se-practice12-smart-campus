@@ -1,0 +1,31 @@
+
+> smart-campus-checker-code-based@1.1.0 test
+> node --test tests/*.test.js
+
+✔ T1: expected Available / AVAILABLE (1.1121ms)
+✔ T2: expected Unavailable / OVERLAP BK-1 (0.0893ms)
+✔ T3: expected Unavailable / ROOM_BLOCKED (0.0584ms)
+✔ T4: expected Unavailable / DURATION_OUT_OF_RANGE (0.0584ms)
+✔ T5: expected Unavailable / DURATION_OUT_OF_RANGE (0.0556ms)
+✔ T6: expected Unavailable / START_NOT_FUTURE (0.047ms)
+✔ T7: expected Available / AVAILABLE (0.0415ms)
+✔ T8: expected bookings unchanged (3) (0.0385ms)
+✔ contract bookings equal app bookings (3.8097ms)
+✔ validation: valid request is typed and has end time (0.914ms)
+✔ validation: boundaries 1 and 120 accepted, 0 / 121 rejected (0.2149ms)
+✔ validation: AC6 errors name the field (1.2327ms)
+✔ validation: start equal to now is not in the future (0.1079ms)
+✔ availability: overlap uses half-open intervals (0.1285ms)
+✔ availability: validation runs before blocked check (0.1376ms)
+✔ availability: blocked has priority over overlap (0.0796ms)
+✔ availability: adjacent before BK-2 and inside a gap are available (0.1513ms)
+✔ availability: overlap message names the conflicting booking (0.6933ms)
+✔ data: bookings are deeply frozen and cannot be changed (0.7528ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.261

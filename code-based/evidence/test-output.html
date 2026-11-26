@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><body style='margin:0;background:#0f1420;color:#d7dce6;font:15px/1.45 Consolas,monospace;padding:20px'><div style='color:#8fa1c7;margin-bottom:10px'>PS code-based&gt; npm test   # v1.1.0, 2026-11-26</div><pre style='margin:0;white-space:pre-wrap'>
+&gt; smart-campus-checker-code-based@1.1.0 test
+&gt; node --test tests/*.test.js
+
+<span style='color:#4cd187'>✔</span> T1: expected Available / AVAILABLE (1.1121ms)
+<span style='color:#4cd187'>✔</span> T2: expected Unavailable / OVERLAP BK-1 (0.0893ms)
+<span style='color:#4cd187'>✔</span> T3: expected Unavailable / ROOM_BLOCKED (0.0584ms)
+<span style='color:#4cd187'>✔</span> T4: expected Unavailable / DURATION_OUT_OF_RANGE (0.0584ms)
+<span style='color:#4cd187'>✔</span> T5: expected Unavailable / DURATION_OUT_OF_RANGE (0.0556ms)
+<span style='color:#4cd187'>✔</span> T6: expected Unavailable / START_NOT_FUTURE (0.047ms)
+<span style='color:#4cd187'>✔</span> T7: expected Available / AVAILABLE (0.0415ms)
+<span style='color:#4cd187'>✔</span> T8: expected bookings unchanged (3) (0.0385ms)
+<span style='color:#4cd187'>✔</span> contract bookings equal app bookings (3.8097ms)
+<span style='color:#4cd187'>✔</span> validation: valid request is typed and has end time (0.914ms)
+<span style='color:#4cd187'>✔</span> validation: boundaries 1 and 120 accepted, 0 / 121 rejected (0.2149ms)
+<span style='color:#4cd187'>✔</span> validation: AC6 errors name the field (1.2327ms)
+<span style='color:#4cd187'>✔</span> validation: start equal to now is not in the future (0.1079ms)
+<span style='color:#4cd187'>✔</span> availability: overlap uses half-open intervals (0.1285ms)
+<span style='color:#4cd187'>✔</span> availability: validation runs before blocked check (0.1376ms)
+<span style='color:#4cd187'>✔</span> availability: blocked has priority over overlap (0.0796ms)
+<span style='color:#4cd187'>✔</span> availability: adjacent before BK-2 and inside a gap are available (0.1513ms)
+<span style='color:#4cd187'>✔</span> availability: overlap message names the conflicting booking (0.6933ms)
+<span style='color:#4cd187'>✔</span> data: bookings are deeply frozen and cannot be changed (0.7528ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.261
+</pre></body>

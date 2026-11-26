@@ -1,0 +1,10 @@
+bd3a941934ea9a95 *index.html
+947cedfe2b6a80ce *src/availability.js
+4c4064cb86515835 *src/bookings.js
+8c7914e804561c81 *src/contract-runner.js
+b5d8ca92ae8d82c7 *src/styles.css
+2555804c10bc64a4 *src/ui.js
+bfc4a6427eff332b *src/validation.js
+f017195676071e20 *tests/contract.test.js
+603db0df4d4262c4 *tests/unit.test.js
+9132f6a6ac2e428b *package.json

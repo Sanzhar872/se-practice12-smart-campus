@@ -1,0 +1,15 @@
+# Appsmith runtime data: contains docker.env with the encryption password/salt and DB passwords,
+# plus the database files. Never commit or publish this folder.
+low-code/appsmith-stacks/
+*.bak-before-hardening
+
+# Local tool settings (editor / agent config)
+.claude/
+
+# Course material from the instructor (not authored by the student)
+Lesson*.pdf
+
+# Node / OS noise
+node_modules/
+Thumbs.db
+~$*.docx

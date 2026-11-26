@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus Checker</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Smart Campus Room Availability Checker</h1>
+      <p class="sub"><span id="room-name"></span> · <span id="version" class="badge"></span></p>
+    </header>
+
+    <section class="card">
+      <h2>Check a time slot</h2>
+      <form id="check-form" novalidate>
+        <label for="start">Start time</label>
+        <input id="start" type="datetime-local" required>
+
+        <label for="duration">Duration (minutes, 1–120)</label>
+        <input id="duration" type="number" inputmode="numeric" placeholder="e.g. 60">
+
+        <label class="check"><input id="blocked" type="checkbox"> Room is blocked by administration</label>
+
+        <button type="submit">Check availability</button>
+      </form>
+
+      <div id="result" class="result" role="status" aria-live="polite" hidden>
+        <strong id="result-title"></strong>
+        <p id="result-msg"></p>
+        <small id="result-code"></small>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Existing bookings (fictional, read-only)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Title</th><th>Start</th><th>End</th></tr></thead>
+          <tbody id="bookings-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="src/rules.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>

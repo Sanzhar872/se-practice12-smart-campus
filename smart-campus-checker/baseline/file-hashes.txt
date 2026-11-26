@@ -1,0 +1,6 @@
+﻿e0b731509bc85f62  .\index.html
+e0ade4357e7e1cb6  .\src\rules.js
+9d7f4476e4038281  .\src\ui.js
+c812061be3357c49  .\src\styles.css
+8a2f94fec944129e  .\tests\acceptance.test.js
+f0c49d2e8068772b  .\package.json

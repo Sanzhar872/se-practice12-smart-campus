@@ -1,0 +1,18 @@
+# Local Appsmith Community Edition for Practice #12 (low-code track). Bound to localhost only.
+# Security hardening after Task #07:
+#   S4 - image pinned by digest (the exact build used and tested: v2.7.3-SNAPSHOT, "release" tag on 2026-11-26)
+#   S1 - runtime data (docker.env with encryption key and DB passwords) kept OUTSIDE the project folder
+#   S3 - self sign-up disabled; only the existing local admin can log in
+services:
+  appsmith:
+    image: index.docker.io/appsmith/appsmith-ce@sha256:ab9de19e760436752bc4c931408076d8828aa54e8b30569f8b48e841dd4402da
+    container_name: appsmith-prac12
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ${APPSMITH_STACKS_DIR:-C:/Users/SANJAR/appsmith-prac12-stacks}:/appsmith-stacks
+    environment:
+      - APPSMITH_DISABLE_TELEMETRY=true
+      - APPSMITH_DISABLE_INTERCOM=true
+      - APPSMITH_SIGNUP_DISABLED=true
+    restart: unless-stopped

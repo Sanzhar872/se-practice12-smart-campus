@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'">
+  <title>Smart Campus Checker</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Smart Campus Room Availability Checker</h1>
+      <p class="sub"><span id="room-name"></span> · <span id="version" class="badge"></span> · code-based</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Check a time slot</h2>
+        <form id="check-form" novalidate>
+          <div class="field">
+            <label for="start">Start time</label>
+            <input id="start" type="datetime-local" aria-describedby="start-error">
+            <small id="start-error" class="field-error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="duration">Duration (minutes, 1–120)</label>
+            <input id="duration" type="number" inputmode="numeric" placeholder="e.g. 60" aria-describedby="duration-error">
+            <small id="duration-error" class="field-error" aria-live="polite"></small>
+          </div>
+          <label class="check"><input id="blocked" type="checkbox"> Room is blocked by administration</label>
+          <button type="submit">Check availability</button>
+        </form>
+
+        <div id="result" class="result" role="status" aria-live="polite" hidden>
+          <strong id="result-title"></strong>
+          <p id="result-msg"></p>
+          <small id="result-code"></small>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Existing bookings <span class="muted">(fictional, read-only)</span></h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>ID</th><th>Title</th><th>Start</th><th>End</th></tr></thead>
+            <tbody id="bookings-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="row">
+        <h2>Shared contract tests T1–T8</h2>
+        <button id="run-contract" type="button" class="secondary">Run contract tests</button>
+      </div>
+      <p id="contract-status" class="muted">Runs the inputs from contract/contract.json against this engine.</p>
+      <div id="contract-results" class="table-scroll" hidden>
+        <table class="contract-table">
+          <thead><tr><th>Test</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="src/bookings.js"></script>
+  <script src="src/validation.js"></script>
+  <script src="src/availability.js"></script>
+  <script src="src/contract-runner.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>

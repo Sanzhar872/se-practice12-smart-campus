@@ -1,0 +1,34 @@
+{
+  "contractVersion": "1.0",
+  "date": "2026-11-26",
+  "userStory": "As a student, I want to choose a future start time and a duration for Room B-204 so that I immediately see whether the room is Available or Unavailable and why, without changing any existing booking.",
+  "inputs": {
+    "start": { "type": "string", "format": "YYYY-MM-DDTHH:mm (local campus time)", "required": true },
+    "durationMinutes": { "type": "integer", "min": 1, "max": 120, "required": true },
+    "blocked": { "type": "boolean", "default": false },
+    "bookings": { "type": "array", "readOnly": true, "item": { "id": "string", "title": "string", "start": "YYYY-MM-DDTHH:mm", "end": "YYYY-MM-DDTHH:mm" } },
+    "now": { "type": "datetime", "note": "system clock; fixed to 2026-11-26T10:00 in automated tests" }
+  },
+  "bookings": [
+    { "id": "BK-1", "title": "Algorithms seminar", "start": "2026-12-01T09:00", "end": "2026-12-01T10:30" },
+    { "id": "BK-2", "title": "Study group A", "start": "2026-12-01T13:00", "end": "2026-12-01T14:00" },
+    { "id": "BK-3", "title": "Robotics club", "start": "2026-12-02T10:00", "end": "2026-12-02T12:00" }
+  ],
+  "outputs": {
+    "available": "boolean",
+    "reasonCode": ["AVAILABLE", "INVALID_START", "START_NOT_FUTURE", "INVALID_DURATION", "DURATION_OUT_OF_RANGE", "ROOM_BLOCKED", "OVERLAP"],
+    "message": "string shown to the user"
+  },
+  "precedence": ["INVALID_START", "START_NOT_FUTURE", "INVALID_DURATION", "DURATION_OUT_OF_RANGE", "ROOM_BLOCKED", "OVERLAP", "AVAILABLE"],
+  "overlapRule": "requested [start, end) overlaps booking [bStart, bEnd) iff start < bEnd AND end > bStart; touching edges do not overlap",
+  "tests": [
+    { "id": "T1", "ac": ["AC3", "AC5"], "input": { "start": "2026-12-01T15:00", "durationMinutes": 60, "blocked": false }, "expected": { "available": true,  "reasonCode": "AVAILABLE" } },
+    { "id": "T2", "ac": ["AC3"],        "input": { "start": "2026-12-01T10:00", "durationMinutes": 60, "blocked": false }, "expected": { "available": false, "reasonCode": "OVERLAP", "conflictId": "BK-1" } },
+    { "id": "T3", "ac": ["AC4"],        "input": { "start": "2026-12-01T15:00", "durationMinutes": 60, "blocked": true  }, "expected": { "available": false, "reasonCode": "ROOM_BLOCKED" } },
+    { "id": "T4", "ac": ["AC2", "AC6"], "input": { "start": "2026-12-01T15:00", "durationMinutes": 0,   "blocked": false }, "expected": { "available": false, "reasonCode": "DURATION_OUT_OF_RANGE" } },
+    { "id": "T5", "ac": ["AC2", "AC6"], "input": { "start": "2026-12-01T15:00", "durationMinutes": 121, "blocked": false }, "expected": { "available": false, "reasonCode": "DURATION_OUT_OF_RANGE" } },
+    { "id": "T6", "ac": ["AC1", "AC6"], "input": { "start": "2026-11-25T10:00", "durationMinutes": 60, "blocked": false }, "expected": { "available": false, "reasonCode": "START_NOT_FUTURE" } },
+    { "id": "T7", "ac": ["AC3"],        "input": { "start": "2026-12-01T10:30", "durationMinutes": 60, "blocked": false }, "expected": { "available": true,  "reasonCode": "AVAILABLE" } },
+    { "id": "T8", "ac": ["AC5"],        "input": "run T1-T7, then compare bookings with the original list", "expected": { "bookingsUnchanged": true, "count": 3 } }
+  ]
+}

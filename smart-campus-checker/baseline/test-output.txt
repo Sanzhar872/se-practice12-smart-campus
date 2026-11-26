@@ -1,0 +1,25 @@
+
+> smart-campus-checker@1.0.0 test
+> node --test tests/*.test.js
+
+✔ T1: valid free interval -> Available (0.8382ms)
+✔ T2: overlap with an existing booking -> Unavailable (0.1173ms)
+✔ T3: blocked room -> Unavailable (0.0714ms)
+✔ T4: duration = 0 -> validation error (0.1223ms)
+✔ T5: duration = 121 -> validation error (0.118ms)
+✔ T6: past start time -> validation error (0.0744ms)
+✔ T7: adjacent non-overlapping interval -> Available (0.0793ms)
+✔ T8: booking data unchanged after checks (0.1465ms)
+✔ X1: duration 120 (upper boundary) -> Available (0.1175ms)
+✔ X2: empty start -> INVALID_START (0.131ms)
+✔ X3: non-numeric duration -> INVALID_DURATION (0.1139ms)
+✔ X4: start exactly now -> START_NOT_FUTURE (0.0571ms)
+✔ X5: adjacent before a booking (ends at 13:00) -> Available (0.0629ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.0666

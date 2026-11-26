@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Baseline test run</title>
+<body style="margin:0;background:#0f1420;color:#d7dce6;font:15px/1.45 Consolas,monospace;padding:20px">
+<div style="color:#8fa1c7;margin-bottom:10px">PS C:\...\smart-campus-checker&gt; npm test &nbsp;&nbsp;# baseline v1.0.0, 2026-11-26</div>
+<pre style="margin:0;white-space:pre-wrap">
+&gt; smart-campus-checker@1.0.0 test
+&gt; node --test tests/*.test.js
+
+<span style='color:#4cd187'>✔</span> T1: valid free interval -&gt; Available (0.8382ms)
+<span style='color:#4cd187'>✔</span> T2: overlap with an existing booking -&gt; Unavailable (0.1173ms)
+<span style='color:#4cd187'>✔</span> T3: blocked room -&gt; Unavailable (0.0714ms)
+<span style='color:#4cd187'>✔</span> T4: duration = 0 -&gt; validation error (0.1223ms)
+<span style='color:#4cd187'>✔</span> T5: duration = 121 -&gt; validation error (0.118ms)
+<span style='color:#4cd187'>✔</span> T6: past start time -&gt; validation error (0.0744ms)
+<span style='color:#4cd187'>✔</span> T7: adjacent non-overlapping interval -&gt; Available (0.0793ms)
+<span style='color:#4cd187'>✔</span> T8: booking data unchanged after checks (0.1465ms)
+<span style='color:#4cd187'>✔</span> X1: duration 120 (upper boundary) -&gt; Available (0.1175ms)
+<span style='color:#4cd187'>✔</span> X2: empty start -&gt; INVALID_START (0.131ms)
+<span style='color:#4cd187'>✔</span> X3: non-numeric duration -&gt; INVALID_DURATION (0.1139ms)
+<span style='color:#4cd187'>✔</span> X4: start exactly now -&gt; START_NOT_FUTURE (0.0571ms)
+<span style='color:#4cd187'>✔</span> X5: adjacent before a booking (ends at 13:00) -&gt; Available (0.0629ms)
+ℹ tests 13
+ℹ suites 0
+<span style='color:#4cd187'>ℹ pass 13</span>
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.0666
+</pre></body>
